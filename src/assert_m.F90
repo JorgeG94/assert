@@ -127,6 +127,8 @@ contains
         else
           me = 0
         endif
+#elif defined(__NVCOMPILER_LLVM__)
+        me = 1
 #  else
         me = this_image()
 #  endif
@@ -151,6 +153,8 @@ contains
         ! workaround a defect observed in LFortran 0.54:
         ! error stop with an allocatable character argument prints garbage
         error stop message//'', QUIET=.false.
+#elif defined(__NVCOMPILER_LLVM__)
+        error stop "error!" 
 #else
         error stop message, QUIET=.false.
 #endif

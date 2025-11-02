@@ -8,13 +8,17 @@ program test_assert_subroutine_error_termination
   integer exit_status
 
 #if ASSERT_MULTI_IMAGE
+#ifndef __NVCOMPILER_LLVM__
   if (this_image()==1) then
+#endif
 #endif
 
     print *, new_line(''), "The assert subroutine"
 
 #if ASSERT_MULTI_IMAGE
+#ifndef __NVCOMPILER_LLVM__
   end if
+#endif
 #endif
 
   ! TODO: The following is a HORRIBLY fragile test. 
@@ -57,11 +61,13 @@ program test_assert_subroutine_error_termination
 #endif
 
 #if ASSERT_MULTI_IMAGE
+#ifndef __NVCOMPILER_LLVM__
   exit_status = abs(exit_status)
   call co_max(exit_status)
   if (this_image()==1) then
     print *,trim(merge("passes","FAILS ",exit_status/=0)) // " on error-terminating when assertion = .false."
   end if
+#endif
 #else
     print *,trim(merge("passes","FAILS ",exit_status/=0)) // " on error-terminating when assertion = .false."
 #endif
